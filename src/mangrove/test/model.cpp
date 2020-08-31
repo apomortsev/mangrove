@@ -43,7 +43,7 @@ struct DataA : public mangrove::model<DataA> {
 
 TEST_CASE("the model base class successfully allows the saving and removing of records.",
           "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -76,7 +76,7 @@ TEST_CASE(
     "the model base class successfully provides a cursor to deserialized objects that can be "
     "subsequently updated.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_cursor_test"];
@@ -129,7 +129,7 @@ TEST_CASE(
     "the model base class successfully allows dynamic schemas by way of allowing stdx::optional "
     "elements.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -215,7 +215,7 @@ TEST_CASE(
     "the model base class successfully allows the saving and removing of records when _id is of a "
     "custom type.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -248,7 +248,7 @@ TEST_CASE(
     "the model base class successfully allows the saving and removing of records with embedded "
     "documents.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -319,7 +319,7 @@ TEST_CASE(
     "the model base class does not overwrite existing fields in embedded documents on save (when "
     "they are not in an array).",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -370,7 +370,7 @@ TEST_CASE(
 
 TEST_CASE("the model base class allows the counting of documents in the associated collection.",
           "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -393,7 +393,7 @@ TEST_CASE(
     "the model base class allows the bulk and single insertion and deletion of documents in the "
     "associated collection.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];
@@ -434,7 +434,7 @@ TEST_CASE(
     "the model base class allows bulk and single updates of documents in the associated "
     "collection.",
     "[mangrove::model]") {
-    mongocxx::instance{};
+    mongocxx::instance::current();
     mongocxx::client conn{mongocxx::uri{}};
 
     auto db = conn["mangrove_model_test"];

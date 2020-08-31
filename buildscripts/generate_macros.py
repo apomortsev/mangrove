@@ -19,7 +19,7 @@
 # This is used to to specify nested fields in the query builder.
 # BSON supports up to 100 levels of nesting.
 
-import StringIO
+from io import StringIO
 import sys
 
 # variable for storing maximum BSON nesting depth, in case this changes.
@@ -71,37 +71,47 @@ def print_macros(outfile, max_n):
     :param outfile: The file to write generated code to.
     :param max_n: The maximum level to which the macro is generated.
     """
+    num_seq = "".join(["_%d, " % n for n in range(max_n + 2)])
+    num_seq_r = ", ".join([str(i) for i in range(max_n + 2, -1, -1)])
 
     outfile.write(
-        """// clang-format off
-        // Copyright 2016 MongoDB Inc.
-        //
-        // Licensed under the Apache License, Version 2.0 (the "License");
-        // you may not use this file except in compliance with the License.
-        // You may obtain a copy of the License at
-        //
-        // http://www.apache.org/licenses/LICENSE-2.0
-        //
-        // Unless required by applicable law or agreed to in writing, software
-        // distributed under the License is distributed on an "AS IS" BASIS,
-        // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-        // See the License for the specific language governing permissions and
-        // limitations under the License.
+"""// clang-format off
+// Copyright 2016 MongoDB Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
-        #pragma once
+#pragma once
 
-        #include <mangrove/config/prelude.hpp>
+#include <mangrove/config/prelude.hpp>
 
-        // Preprocessor templates for manipulating multiple arguments.
-        #define MANGROVE_PP_NARG(...) MANGROVE_PP_NARG_(__VA_ARGS__, MANGROVE_PP_RSEQ_N())
-        #define MANGROVE_PP_NARG_(...) MANGROVE_PP_ARG_N(__VA_ARGS__)
-        """)
+// Preprocessor templates for manipulating multiple arguments.
+#ifndef _MSC_VER
+#define MANGROVE_PP_NARG(...) MANGROVE_PP_NARG_(__VA_ARGS__, MANGROVE_PP_RSEQ_N())
+#define MANGROVE_PP_NARG_(...) MANGROVE_PP_ARG_N(__VA_ARGS__)
+""" )
 
-    num_seq = "".join(["_%d, " % n for n in range(max_n + 2)])
-    outfile.write("#define MANGROVE_PP_ARG_N(%s N, ...) N\n\n" % num_seq)
+    outfile.write("#define MANGROVE_PP_ARG_N(%s N, ...) N\n" % num_seq)
+    outfile.write("#define MANGROVE_PP_RSEQ_N() %s\n" % num_seq_r)
 
-    num_seq = ", ".join([str(i) for i in range(max_n + 2, -1, -1)])
-    outfile.write("#define MANGROVE_PP_RSEQ_N() %s\n\n" % num_seq)
+    outfile.write(
+"""#else
+#define MANGROVE_PP_NARG(...) MANGROVE_PP_NARG_(__VA_ARGS__)
+#define MANGROVE_EXPAND_(x) x
+""" )
+
+    outfile.write("#define MANGROVE_PP_ARG_N(%s N, ...) N\n" % num_seq)
+    outfile.write("#define MANGROVE_PP_NARG_(...) MANGROVE_EXPAND_(MANGROVE_PP_ARG_N(__VA_ARGS__, %s))\n" % num_seq_r)
+    outfile.write("#endif\n\n")
 
     outfile.write("#define MANGROVE_CHILD1(base, field1) MANGROVE_KEY_BY_VALUE(&base::field1)\n\n")
 

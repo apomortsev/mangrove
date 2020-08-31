@@ -58,20 +58,20 @@ TEST_CASE(
     a2.x = 43;
 
     {
-        std::ofstream os("single_optional_test.bson");
+        std::ofstream os("single_optional_test.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(a1);
     }
 
     {
-        std::ofstream os("single_optional_element_in_class.bson");
+        std::ofstream os("single_optional_element_in_class.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(a2);
     }
 
     {
         SingleElementDataA a;
-        std::ifstream is("single_optional_test.bson");
+        std::ifstream is("single_optional_test.bson", std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(a);
         REQUIRE(a.x == a1.x);
@@ -82,7 +82,7 @@ TEST_CASE(
         a.x = 10;
         a.y = 10;
         a.z = 10.;
-        std::ifstream is("single_optional_element_in_class.bson");
+        std::ifstream is("single_optional_element_in_class.bson", std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(a);
         REQUIRE(!a.y);
@@ -133,14 +133,14 @@ TEST_CASE(
     c1.y = 43;
 
     {
-        std::ofstream os("optional_embedded_doc_test.bson");
+        std::ofstream os("optional_embedded_doc_test.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(c1);
     }
 
     {
         OptDataC c2;
-        std::ifstream is("optional_embedded_doc_test.bson");
+        std::ifstream is("optional_embedded_doc_test.bson", std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(c2);
 
@@ -195,14 +195,14 @@ TEST_CASE(
     d.y = 10011;
 
     {
-        std::ofstream os("optional_embedded_array_test.bson");
+        std::ofstream os("optional_embedded_array_test.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(d);
     }
 
     {
         OptDataD d2;
-        std::ifstream is("optional_embedded_array_test.bson");
+        std::ifstream is("optional_embedded_array_test.bson", std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(d2);
 
@@ -253,27 +253,27 @@ TEST_CASE(
     e1.test_symbol = make_optional<bsoncxx::types::b_symbol>(bsoncxx::types::b_symbol("bye."));
 
     {
-        std::ofstream os("optional_b_test.bson");
+        std::ofstream os("optional_b_test.bson", std::ios_base::binary, std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(e1);
     }
 
     {
         OptDataE e2;
-        std::ifstream is("optional_b_test.bson");
+        std::ifstream is("optional_b_test.bson", std::ios_base::binary, std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(e2);
 
         REQUIRE(!e2.test_double);
-        REQUIRE(e2.test_utf8->value.to_string() == std::string{"hello!"});
+        REQUIRE(e2.test_utf8->value == std::string{"hello!"});
         REQUIRE(e2.test_date->operator std::chrono::system_clock::time_point() ==
                 std::chrono::system_clock::time_point{});
-        REQUIRE(e2.test_regex->regex.to_string() == std::string("a"));
-        REQUIRE(e2.test_regex->options.to_string() == std::string("ilmsux"));
+        REQUIRE(e2.test_regex->regex == std::string("a"));
+        REQUIRE(e2.test_regex->options == std::string("ilmsux"));
 
-        REQUIRE(e2.test_code->code.to_string() == std::string("void main() {}"));
-        REQUIRE(e2.test_codewscope->code.to_string() == std::string("void main() {}"));
-        REQUIRE(e2.test_symbol->symbol.to_string() == std::string("bye."));
+        REQUIRE(e2.test_code->code == std::string("void main() {}"));
+        REQUIRE(e2.test_codewscope->code == std::string("void main() {}"));
+        REQUIRE(e2.test_symbol->symbol == std::string("bye."));
     }
 }
 
@@ -292,7 +292,7 @@ TEST_CASE(
     {
         OptDataF f;
         f.test_utf8 = make_optional<bsoncxx::types::b_utf8>(bsoncxx::types::b_utf8("hello there!"));
-        std::ofstream os("optional_underlyingbsonbase_test.bson");
+        std::ofstream os("optional_underlyingbsonbase_test.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         REQUIRE_THROWS(oarchive(f));
     }

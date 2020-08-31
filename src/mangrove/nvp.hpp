@@ -828,6 +828,25 @@ struct hasField<Base, T, N, M, true>
  * otherwise.
  */
 
+#if defined(_MSC_VER) && (_MSVC_LANG == 201703L)
+
+template <typename Base, typename T, size_t N, size_t M, T Base::*t>
+constexpr bool wrapbool() {
+    if constexpr (N >= M) {
+        return false;
+    } else if constexpr (hasField<Base, T, N, M>::value) {
+        if constexpr (std::get<N>(Base::mangrove_mapped_fields()).t == t) {
+			return true;
+        } else {
+			return wrapbool<Base, T, N + 1, M, t>();
+        }
+    } else {
+		return wrapbool<Base, T, N + 1, M, t>();
+    }
+}
+
+#else
+
 // forward declarations for wrapbool
 template <typename Base, typename T, size_t N, size_t M, T Base::*t>
     constexpr std::enable_if_t < N<M && !hasField<Base, T, N, M>::value, bool> wrapbool();
@@ -853,6 +872,8 @@ template <typename Base, typename T, size_t N, size_t M, T Base::*>
 constexpr std::enable_if_t<N == M, bool> wrapbool() {
     return false;
 }
+
+#endif  // MSVC, CXX17
 
 /**
  * wrapimpl uses template arguments N and M to iterate over the fields of a Base

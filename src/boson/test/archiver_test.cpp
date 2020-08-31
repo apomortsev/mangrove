@@ -41,12 +41,16 @@ bool file_cmp(std::string filename1, std::string filename2) {
         return false;
     }
 
-    char file1buf[file1_length], file2buf[file2_length];
+    char* file1buf = new char[file1_length];
+    char* file2buf = new char[file2_length];
 
     file1.read(file1buf, file1_length);
     file2.read(file2buf, file2_length);
 
-    return std::memcmp(file1buf, file2buf, file1_length) == 0;
+    bool eq = std::memcmp(file1buf, file2buf, file1_length) == 0;
+
+    delete[] file1buf;
+    delete[] file2buf;
 }
 
 /**
@@ -210,7 +214,7 @@ TEST_CASE("the BSON archiver prevents users from loading root elements with BSON
                                    static_cast<uint32_t>(test.size()),
                                    reinterpret_cast<const uint8_t*>(test.c_str())};
 
-        std::ofstream os("bson_view_restriction_test.bson");
+        std::ofstream os("bson_view_restriction_test.bson", std::ios::binary);
         boson::BSONOutputArchive oarchive(os);
         REQUIRE_THROWS(oarchive(CEREAL_NVP(b)));
     }
@@ -249,14 +253,14 @@ TEST_CASE(
     {
         DataE test_obj;
 
-        std::ofstream os("embedded_view_data_test.bson");
+        std::ofstream os("embedded_view_data_test.bson", std::ios::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(test_obj);
     }
 
     {
         DataE test_obj;
-        std::ifstream is("embedded_view_data_test.bson");
+        std::ifstream is("embedded_view_data_test.bson", std::ios::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(test_obj);
 
@@ -324,7 +328,7 @@ TEST_CASE(
 
         std::chrono::system_clock::time_point tp;
 
-        std::ifstream is("data.bson");
+        std::ifstream is("data.bson", std::ios::binary);
         boson::BSONInputArchive archive(is);
         archive(CEREAL_NVP(tp), CEREAL_NVP(test_obj_arr), CEREAL_NVP(i), a1, a2, b1, c1);
 
@@ -344,13 +348,13 @@ TEST_CASE("the BSON archiver successfully serializes and deserializes a single C
     a1.y = 43;
     a1.z = 3.14159;
 
-    std::ofstream os("single_test.bson");
+    std::ofstream os("single_test.bson", std::ios::binary);
     boson::BSONOutputArchive oarchive(os);
     oarchive(a1);
     os.close();
 
     DataA a2;
-    std::ifstream is("single_test.bson");
+    std::ifstream is("single_test.bson", std::ios::binary);
     boson::BSONInputArchive iarchive(is);
     iarchive(a2);
 
@@ -373,7 +377,7 @@ TEST_CASE(
 
     std::chrono::system_clock::time_point tp;
 
-    std::ifstream is("data.bson");
+    std::ifstream is("data.bson", std::ios::binary);
     boson::BSONInputArchive archive(is);
 
     REQUIRE_THROWS(archive(CEREAL_NVP(tp), CEREAL_NVP(test_obj_arr), i, a1, a2, b1, c1));
@@ -407,11 +411,13 @@ void file_cut(std::string ifilename, std::string ofilename) {
     size_t ifile_length = ifile.tellg();
     ifile.seekg(0, ifile.beg);
 
-    char ifilebuf[ifile_length];
+    char* ifilebuf = new char[ifile_length];
     ifile.read(ifilebuf, ifile_length);
 
     std::ofstream ofile(ofilename, std::ios_base::binary);
     ofile.write(ifilebuf, ifile_length / 2);
+
+    delete[] ifilebuf;
 }
 
 TEST_CASE("The BSON archiver successfully serializes a class with no members.") {
@@ -442,7 +448,7 @@ TEST_CASE("the BSON archiver successfully handles incomplete BSON data without s
 
     file_cut("data.bson", "split_data.bson");
 
-    std::ifstream is("split_data.bson");
+    std::ifstream is("split_data.bson", std::ios::binary);
     boson::BSONInputArchive archive(is);
     REQUIRE_THROWS(
         archive(CEREAL_NVP(tp), CEREAL_NVP(test_obj_arr), CEREAL_NVP(i), a1, a2, b1, c1));
@@ -465,7 +471,7 @@ TEST_CASE(
     "that contain bsoncxx view types.") {
     {
         DataG g("hello!");
-        std::ofstream os("underlyingbsonbase_test.bson");
+        std::ofstream os("underlyingbsonbase_test.bson", std::ios::binary);
         boson::BSONOutputArchive oarchive(os);
         REQUIRE_THROWS(oarchive(g));
     }
@@ -479,14 +485,14 @@ TEST_CASE(
         v.push_back(1);
         v.push_back(2);
         v.push_back(3);
-        std::ofstream os("arr_as_single_root_element.bson");
+        std::ofstream os("arr_as_single_root_element.bson", std::ios_base::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(CEREAL_NVP(v));
     }
 
     {
         std::vector<int> v;
-        std::ifstream is("arr_as_single_root_element.bson");
+        std::ifstream is("arr_as_single_root_element.bson", std::ios_base::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(CEREAL_NVP(v));
         REQUIRE(v.size() == 3);
@@ -501,14 +507,14 @@ TEST_CASE(
         a.x = 56;
         a.y = 63;
         a.z = 1.776;
-        std::ofstream os("doc_as_single_root_element.bson");
+        std::ofstream os("doc_as_single_root_element.bson", std::ios::binary);
         boson::BSONOutputArchive oarchive(os);
         oarchive(CEREAL_NVP(a));
     }
 
     {
         DataA a;
-        std::ifstream is("doc_as_single_root_element.bson");
+        std::ifstream is("doc_as_single_root_element.bson", std::ios::binary);
         boson::BSONInputArchive iarchive(is);
         iarchive(CEREAL_NVP(a));
 

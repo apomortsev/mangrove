@@ -19,6 +19,7 @@ include_directories(
 add_executable(test_mangrove
     main.cpp
     model.cpp
+    nested_models.cpp
     collection_wrapper.cpp
     deserializing_cursor.cpp
     query_builder.cpp

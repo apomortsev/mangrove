@@ -650,12 +650,12 @@ TEST_CASE("Query Builder", "[mangrove::query_builder]") {
         REQUIRE(!res);
 
         // diactric sensitivity is off by default.
-        res = Bar::find_one(mangrove::text(u8"goódbye").language("en"));
+        res = Bar::find_one(mangrove::text("goódbye").language("en"));
         REQUIRE(res);
         REQUIRE(res->z == "goodbye");
 
         // test with diactric sensitivity on
-        res = Bar::find_one(mangrove::text(u8"goódbye").language("en").diacritic_sensitive(true));
+        res = Bar::find_one(mangrove::text("goódbye").language("en").diacritic_sensitive(true));
         REQUIRE(!res);
     }
 
@@ -692,14 +692,14 @@ TEST_CASE("Query Builder", "[mangrove::query_builder]") {
         REQUIRE(res->w == 444);
         REQUIRE(res->x2 == res->x1 + 1);
 
-        // Test $where with "code with scope"
-        auto scope = bsoncxx::builder::stream::document{} << "inc" << 1
-                                                          << bsoncxx::builder::stream::finalize;
-        auto code_w_scope = bsoncxx::types::b_codewscope{"this.x2 == this.x1 + inc", scope};
-        res = Bar::find_one(mangrove::where(code_w_scope));
-        REQUIRE(res);
-        REQUIRE(res->w == 444);
-        REQUIRE(res->x2 == res->x1 + 1);
+        // Test $where with "code with scope" DEPRECATED
+        //auto scope = bsoncxx::builder::stream::document{} << "inc" << 1
+        //                                                  << bsoncxx::builder::stream::finalize;
+        //auto code_w_scope = bsoncxx::types::b_codewscope{"this.x2 == this.x1 + inc", scope};
+        //res = Bar::find_one(mangrove::where(code_w_scope));
+        //REQUIRE(res);
+        //REQUIRE(res->w == 444);
+        //REQUIRE(res->x2 == res->x1 + 1);
     }
 
     SECTION("Test array query operators") {

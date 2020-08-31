@@ -14,21 +14,21 @@
 
 project(MANGROVE)
 
-set(LIBBSONCXX_REQUIRED_VERSION 3.0.1)
+set(LIBBSONCXX_REQUIRED_VERSION 3.6.0)
 set(LIBBSONCXX_REQUIRED_ABI_VERSION v_noabi)
 find_package(libbsoncxx ${LIBBSONCXX_REQUIRED_VERSION} REQUIRED)
 
-set(LIBMONGOCXX_REQUIRED_VERSION 3.0.1)
+set(LIBMONGOCXX_REQUIRED_VERSION 3.6.0)
 set(LIBMONGOCXX_REQUIRED_ABI_VERSION v_noabi)
 find_package(libmongocxx ${LIBMONGOCXX_REQUIRED_VERSION} REQUIRED)
 
-set(LIBBSON_REQUIRED_VERSION 1.3.4)
+set(LIBBSON_REQUIRED_VERSION 1.17.0)
 set(LIBBSON_REQUIRED_ABI_VERSION 1.0)
-find_package(LibBSON ${LIBBSON_REQUIRED_VERSION} REQUIRED)
+find_package(LibBSON-${LIBBSON_REQUIRED_ABI_VERSION} ${LIBBSON_REQUIRED_VERSION} REQUIRED)
 
-set(LIBMONGOC_REQUIRED_VERSION 1.3.4)
+set(LIBMONGOC_REQUIRED_VERSION 1.17.0)
 set(LIBMONGOC_REQUIRED_ABI_VERSION 1.0)
-find_package(LibMongoC ${LIBMONGOC_REQUIRED_VERSION} REQUIRED)
+find_package(LibMongoC-${LIBMONGOC_REQUIRED_ABI_VERSION} ${LIBMONGOC_REQUIRED_VERSION} REQUIRED)
 
 # Update these as needed.
 # TODO: read from file
@@ -56,8 +56,8 @@ set(mangrove_sources
 include_directories(
     ${LIBBSONCXX_INCLUDE_DIRS}
     ${LIBMONGOCXX_INCLUDE_DIRS}
-    ${LIBBSON_INCLUDE_DIRS}
-    ${LIBMONGOC_INCLUDE_DIRS}
+    ${BSON_INCLUDE_DIRS}
+    ${MONGOC_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_BINARY_DIR}/src
     ${CMAKE_SOURCE_DIR}/src/third_party/cereal/include
@@ -66,15 +66,19 @@ include_directories(
 link_directories(
     ${LIBBSONCXX_LIBRARY_DIRS}
     ${LIBMONGOCXX_LIBRARY_DIRS}
-    ${LIBBSON_LIBRARY_DIRS}
-    ${LIBMONGOC_LIBRARY_DIRS}
+    ${BSON_LIBRARY_DIRS}
+    ${MONGOC_LIBRARY_DIRS}
 )
 
 add_library(mangrove_static STATIC
    ${mangrove_sources}
 )
 
-target_compile_definitions(mangrove_static PUBLIC MANGROVE_STATIC)
+target_compile_definitions(mangrove_static 
+  PUBLIC MANGROVE_STATIC
+  PRIVATE ${MONGOC_DEFINITIONS}
+  PRIVATE ${BSON_DEFINITIONS}
+)
 
 set_target_properties(mangrove_static PROPERTIES
     OUTPUT_NAME mangrove
@@ -109,7 +113,7 @@ generate_export_header (mangrove
     STATIC_DEFINE MANGROVE_STATIC
 )
 
-set(mangrove_libs ${LIBBSONCXX_LIBRARIES} ${LIBMONGOCXX_LIBRARIES} ${LIBMONGOC_LIBRARIES} ${LIBBSON_LIBRARIES})
+set(mangrove_libs ${LIBBSONCXX_LIBRARIES} ${LIBMONGOCXX_LIBRARIES} ${MONGOC_LIBRARIES} ${BSON_LIBRARIES})
 
 target_link_libraries(mangrove_static boson_static ${mangrove_libs})
 target_link_libraries(mangrove PUBLIC boson PRIVATE ${mangrove_libs})

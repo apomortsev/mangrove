@@ -54,7 +54,7 @@
 
 #include <bsoncxx/builder/core.hpp>
 #include <bsoncxx/types.hpp>
-#include <bsoncxx/types/value.hpp>
+#include <bsoncxx/types/bson_value/value.hpp>
 
 #include <boson/stdx/optional.hpp>
 
@@ -242,8 +242,22 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
 
         switch (_nodeTypeStack.top()) {
             case OutputNodeType::StartArray:
+                _nodeTypeStack.pop(); // next, examine the containing type, write the key if not in array
+                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray) {
+                    if (!_embeddedNameStack.empty()) {
+						std::stringstream key;
+						for (const auto& name : _embeddedNameStack) {
+							key << name << ".";
+						}
+						key << _nextPotentialNodeName;
+						_bsonBuilder.key_owned(key.str());
+                    } else {
+						_bsonBuilder.key_view(_nextPotentialNodeName);
+                    }
+                }
                 _bsonBuilder.open_array();
                 ++_arrayNestingLevel;
+                _nodeTypeStack.push(OutputNodeType::InArray);
             // Don't break so that this array can also be closed.
             case OutputNodeType::InArray:
                 _bsonBuilder.close_array();
@@ -363,9 +377,22 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
 
             // Start up either an object or an array, depending on state.
             if (topType == OutputNodeType::StartArray) {
+                _nodeTypeStack.pop(); // next, examine the containing type, write the key if not in array
+                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray) {
+                    if (!_embeddedNameStack.empty()) {
+						std::stringstream key;
+						for (const auto& name : _embeddedNameStack) {
+							key << name << ".";
+						}
+						key << _nextPotentialNodeName;
+						_bsonBuilder.key_owned(key.str());
+                    } else {
+						_bsonBuilder.key_view(_nextPotentialNodeName);
+                    }
+                }
                 _bsonBuilder.open_array();
                 ++_arrayNestingLevel;
-                _nodeTypeStack.top() = OutputNodeType::InArray;
+                _nodeTypeStack.push(OutputNodeType::InArray);
             } else if (topType == OutputNodeType::StartObject) {
                 _nodeTypeStack.top() = OutputNodeType::InObject;
                 // Only open a document if this document is not in the root node or this is a root
@@ -380,7 +407,7 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
             }
 
             // Elements in arrays do not have names.
-            if (topType == OutputNodeType::InArray) return;
+            if (_nodeTypeStack.top() == OutputNodeType::InArray) return;
         }
 
         if (!_nextName && _nodeTypeStack.empty() && isNewNode) {
@@ -394,16 +421,20 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
         } else {
             // Set the key of this element to the name stored by the archiver.
             if (!_dotNotationMode || _embeddedNameStack.empty() || _arrayNestingLevel > 0) {
-                _bsonBuilder.key_view(_nextName);
-            } else {
-                // If we are in dot notation mode and we're not nested in array, build the name of
-                // this key.
-                std::stringstream key;
-                for (const auto& name : _embeddedNameStack) {
-                    key << name << ".";
+                if (!(isNewNode && _dotNotationMode)) {
+                    _bsonBuilder.key_view(_nextName);
                 }
-                key << _nextName;
-                _bsonBuilder.key_owned(key.str());
+            } else if (_nodeTypeStack.top() != OutputNodeType::InArray) {
+                if (!isNewNode) {
+					// If we are in dot notation mode and we're not nested in array, build the name of
+					// this key.
+					std::stringstream key;
+					for (const auto& name : _embeddedNameStack) {
+						key << name << ".";
+					}
+					key << _nextName;
+					_bsonBuilder.key_owned(key.str());
+                }
             }
 
             // Save the name of this key in case it is the name of an embedded document.
@@ -529,7 +560,7 @@ class BSONInputArchive : public cereal::InputArchive<BSONInputArchive> {
      * @return The element with _nextName as a key, or if the current node is an array, the next
      *         element in that array.
      */
-    inline bsoncxx::types::value search() {
+    inline bsoncxx::types::bson_value::view search() {
         // If our search result is cached, return the cached result instead of repeating the search.
         if (_cachedSearchResult) {
             auto val = *_cachedSearchResult;
@@ -754,7 +785,7 @@ class BSONInputArchive : public cereal::InputArchive<BSONInputArchive> {
     /**
      * Throws an exception if the type of v is not the specified type t.
      */
-    inline void assert_type(const bsoncxx::types::value& v, bsoncxx::type t) {
+    inline void assert_type(const bsoncxx::types::bson_value::view& v, bsoncxx::type t) {
         if (v.type() != t) {
             throw boson::Exception("Type mismatch when loading values.");
         }
@@ -843,7 +874,7 @@ class BSONInputArchive : public cereal::InputArchive<BSONInputArchive> {
     void loadValue(std::string& val) {
         auto bsonVal = search();
         assert_type(bsonVal, bsoncxx::type::k_utf8);
-        val = bsonVal.get_utf8().value.to_string();
+        val = bsonVal.get_utf8().value;
     }
 
     /**
@@ -905,7 +936,7 @@ class BSONInputArchive : public cereal::InputArchive<BSONInputArchive> {
     bool _readFirstDoc;
 
     // Cache for the next search result if willSearchYieldValue() returns true.
-    stdx::optional<bsoncxx::types::value> _cachedSearchResult;
+    stdx::optional<bsoncxx::types::bson_value::view> _cachedSearchResult;
 
     // The current root BSON document being viewed.
     std::shared_ptr<uint8_t> _curBsonData;

@@ -68,6 +68,6 @@
 #define MANGROVE_CHILD(type, ...) \
     MANGROVE_PASTE(MANGROVE_CHILD, MANGROVE_PP_NARG(__VA_ARGS__))(type, __VA_ARGS__)
 
-#define MANGROVE_CHILD_ELEM(...) MANGROVE_CHILD(__VA_ARGS__).element()
+#define MANGROVE_CHILD_ELEM(type, ...) MANGROVE_CHILD(type, __VA_ARGS__).element()
 
 #include <mangrove/config/postlude.hpp>
