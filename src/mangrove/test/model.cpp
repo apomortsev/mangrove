@@ -32,7 +32,7 @@ struct DataA : public mangrove::model<DataA> {
 
     MANGROVE_MAKE_KEYS_MODEL(DataA, MANGROVE_NVP(x), MANGROVE_NVP(y), MANGROVE_NVP(z))
 
-    bool operator==(const DataA& other) {
+    bool operator==(const DataA& other) const {
         return std::tie(x, y, z) == std::tie(other.x, other.y, other.z);
     }
 
@@ -111,7 +111,7 @@ struct DataB : public mangrove::model<DataB> {
     optional<int32_t> y;
     optional<double> z;
 
-    bool operator==(const DataB& other) {
+    bool operator==(const DataB& other) const {
         return std::tie(x, y, z) == std::tie(other.x, other.y, other.z);
     }
 
@@ -167,7 +167,7 @@ struct EmbeddedVals {
         ar(CEREAL_NVP(x), CEREAL_NVP(y));
     }
 
-    bool operator==(const EmbeddedVals& other) {
+    bool operator==(const EmbeddedVals& other) const {
         return std::tie(x, y) == std::tie(other.x, other.y);
     }
 };
@@ -181,7 +181,7 @@ struct DataC : public mangrove::model<DataC> {
         ar(CEREAL_NVP(_id), CEREAL_NVP(a), CEREAL_NVP(b), CEREAL_NVP(m));
     }
 
-    bool operator==(const DataC& other) {
+    bool operator==(const DataC& other) const {
         return std::tie(a, b, m) == std::tie(other.a, other.b, other.m);
     }
 };
@@ -197,7 +197,7 @@ struct DataD : public mangrove::model<DataD, std::string> {
     DataD(const char* s) : mangrove::model<DataD, std::string>(s) {
     }
 
-    bool operator==(const DataD& other) {
+    bool operator==(const DataD& other) const {
         return std::tie(x, y, z) == std::tie(other.x, other.y, other.z);
     }
 
@@ -287,7 +287,7 @@ struct OptEmbeddedVals {
         ar(CEREAL_NVP(x), CEREAL_NVP(y));
     }
 
-    bool operator==(const OptEmbeddedVals& other) {
+    bool operator==(const OptEmbeddedVals& other) const {
         return std::tie(x, y) == std::tie(other.x, other.y);
     }
 };
@@ -306,7 +306,7 @@ struct DataE : public mangrove::model<DataE> {
         ar(CEREAL_NVP(_id), CEREAL_NVP(a), CEREAL_NVP(b), CEREAL_NVP(m));
     }
 
-    bool operator==(const DataE& other) {
+    bool operator==(const DataE& other) const {
         return std::tie(a, b, m) == std::tie(other.a, other.b, other.m);
     }
 

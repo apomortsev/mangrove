@@ -33,7 +33,7 @@ class Foo {
    public:
     int a, b, c;
 
-    bool operator==(const Foo& rhs) {
+    bool operator==(const Foo& rhs) const {
         return (a == rhs.a) && (b == rhs.b) && (c == rhs.c);
     }
 

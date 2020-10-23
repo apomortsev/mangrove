@@ -74,7 +74,7 @@ struct DataA {
         ar(CEREAL_NVP(x), CEREAL_NVP(y), CEREAL_NVP(z));
     }
 
-    bool operator==(const DataA& other) {
+    bool operator==(const DataA& other) const {
         return std::tie(x, y, z) == std::tie(other.x, other.y, other.z);
     }
 };
@@ -569,7 +569,7 @@ struct ContainerData {
            CEREAL_NVP(va));
     }
 
-    bool operator==(const ContainerData& other) {
+    bool operator==(const ContainerData& other) const {
         auto va_vals_equal = (va == other.va);
         if (!va_vals_equal.min()) {
             return false;
