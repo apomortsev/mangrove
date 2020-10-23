@@ -243,7 +243,7 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
         switch (_nodeTypeStack.top()) {
             case OutputNodeType::StartArray:
                 _nodeTypeStack.pop(); // next, examine the containing type, write the key if not in array
-                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray) {
+                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray && _arrayNestingLevel == 0) {
                     if (!_embeddedNameStack.empty()) {
 						std::stringstream key;
 						for (const auto& name : _embeddedNameStack) {
@@ -378,7 +378,7 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
             // Start up either an object or an array, depending on state.
             if (topType == OutputNodeType::StartArray) {
                 _nodeTypeStack.pop(); // next, examine the containing type, write the key if not in array
-                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray) {
+                if (_dotNotationMode && _nodeTypeStack.top() != OutputNodeType::InArray && _arrayNestingLevel == 0) {
                     if (!_embeddedNameStack.empty()) {
 						std::stringstream key;
 						for (const auto& name : _embeddedNameStack) {
@@ -421,7 +421,7 @@ class BSONOutputArchive : public cereal::OutputArchive<BSONOutputArchive> {
         } else {
             // Set the key of this element to the name stored by the archiver.
             if (!_dotNotationMode || _embeddedNameStack.empty() || _arrayNestingLevel > 0) {
-                if (!(isNewNode && _dotNotationMode)) {
+                if (!(isNewNode && _dotNotationMode) || _arrayNestingLevel > 0) {
                     _bsonBuilder.key_view(_nextName);
                 }
             } else if (_nodeTypeStack.top() != OutputNodeType::InArray) {
