@@ -16,19 +16,19 @@ project(MANGROVE)
 
 set(LIBBSONCXX_REQUIRED_VERSION 3.6.0)
 set(LIBBSONCXX_REQUIRED_ABI_VERSION v_noabi)
-find_package(libbsoncxx ${LIBBSONCXX_REQUIRED_VERSION} REQUIRED)
+find_package(bsoncxx REQUIRED)
 
 set(LIBMONGOCXX_REQUIRED_VERSION 3.6.0)
 set(LIBMONGOCXX_REQUIRED_ABI_VERSION v_noabi)
-find_package(libmongocxx ${LIBMONGOCXX_REQUIRED_VERSION} REQUIRED)
+find_package(mongocxx REQUIRED)
 
 set(LIBBSON_REQUIRED_VERSION 1.17.0)
 set(LIBBSON_REQUIRED_ABI_VERSION 1.0)
-find_package(LibBSON-${LIBBSON_REQUIRED_ABI_VERSION} ${LIBBSON_REQUIRED_VERSION} REQUIRED)
+find_package(bson-${LIBBSON_REQUIRED_ABI_VERSION} REQUIRED)
 
 set(LIBMONGOC_REQUIRED_VERSION 1.17.0)
 set(LIBMONGOC_REQUIRED_ABI_VERSION 1.0)
-find_package(LibMongoC-${LIBMONGOC_REQUIRED_ABI_VERSION} ${LIBMONGOC_REQUIRED_VERSION} REQUIRED)
+find_package(mongoc-${LIBMONGOC_REQUIRED_ABI_VERSION} REQUIRED)
 
 # Update these as needed.
 # TODO: read from file
@@ -54,20 +54,9 @@ set(mangrove_sources
 )
 
 include_directories(
-    ${LIBBSONCXX_INCLUDE_DIRS}
-    ${LIBMONGOCXX_INCLUDE_DIRS}
-    ${BSON_INCLUDE_DIRS}
-    ${MONGOC_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_BINARY_DIR}/src
     ${CMAKE_SOURCE_DIR}/src/third_party/cereal/include
-)
-
-link_directories(
-    ${LIBBSONCXX_LIBRARY_DIRS}
-    ${LIBMONGOCXX_LIBRARY_DIRS}
-    ${BSON_LIBRARY_DIRS}
-    ${MONGOC_LIBRARY_DIRS}
 )
 
 add_library(mangrove_static STATIC
@@ -76,8 +65,6 @@ add_library(mangrove_static STATIC
 
 target_compile_definitions(mangrove_static 
   PUBLIC MANGROVE_STATIC
-  PRIVATE ${MONGOC_DEFINITIONS}
-  PRIVATE ${BSON_DEFINITIONS}
 )
 
 set_target_properties(mangrove_static PROPERTIES
@@ -113,10 +100,15 @@ generate_export_header (mangrove
     STATIC_DEFINE MANGROVE_STATIC
 )
 
-set(mangrove_libs ${LIBBSONCXX_LIBRARIES} ${LIBMONGOCXX_LIBRARIES} ${MONGOC_LIBRARIES} ${BSON_LIBRARIES})
+target_link_libraries(mangrove_static boson_static
+  mongo::bsoncxx_static mongo::mongocxx_static
+  mongo::mongoc_static mongo::bson_static
+)
 
-target_link_libraries(mangrove_static boson_static ${mangrove_libs})
-target_link_libraries(mangrove PUBLIC boson PRIVATE ${mangrove_libs})
+target_link_libraries(mangrove PUBLIC boson
+  PRIVATE mongo::bsoncxx_shared mongo::mongocxx_shared
+  mongo::mongoc_shared mongo::bson_shared
+)
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     DESTINATION ${MANGROVE_HEADER_INSTALL_DIR}
