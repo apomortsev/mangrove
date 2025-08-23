@@ -1,0 +1,5 @@
+# CMake generation dependency list for this directory.
+C:/Projects/Third_party/src/mangrove/src/boson/config/CMakeLists.txt
+C:/Projects/Third_party/src/mangrove/src/boson/config/config.hpp.in
+C:/Projects/Third_party/src/mangrove/src/boson/config/libboson.pc.in
+C:/Projects/Third_party/src/mangrove/src/boson/config/version.hpp.in

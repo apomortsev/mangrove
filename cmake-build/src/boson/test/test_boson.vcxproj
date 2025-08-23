@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D5CE3123-9A68-3335-8024-8CC0620F5BB1}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0.17763.0</WindowsTargetPlatformVersion>
+    <Keyword>Win32Proj</Keyword>
+    <Platform>x64</Platform>
+    <ProjectName>test_boson</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">test_boson.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">test_boson</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">test_boson.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">test_boson</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">test_boson.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">test_boson</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">test_boson.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">test_boson</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR="Debug";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;_DEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR=\"Debug\";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Debug\libbosond.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\mongocxx-staticd.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\bsoncxx-staticd.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\mongoc-static-1.0d.lib;secur32.lib;crypt32.lib;Shlwapi.lib;secur32.lib;crypt32.lib;Shlwapi.lib;Bcrypt.lib;Dnsapi.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\bson-static-1.0d.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/Debug/test_boson.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/Debug/test_boson.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR="Release";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR=\"Release\";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Release\libboson.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\mongocxx-static.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\bsoncxx-static.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\mongoc-static-1.0.lib;secur32.lib;crypt32.lib;Shlwapi.lib;secur32.lib;crypt32.lib;Shlwapi.lib;Bcrypt.lib;Dnsapi.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\bson-static-1.0.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/Release/test_boson.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/Release/test_boson.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR="MinSizeRel";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR=\"MinSizeRel\";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\MinSizeRel\libboson.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\mongocxx-staticd.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\bsoncxx-staticd.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\mongoc-static-1.0d.lib;secur32.lib;crypt32.lib;Shlwapi.lib;secur32.lib;crypt32.lib;Shlwapi.lib;Bcrypt.lib;Dnsapi.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\bson-static-1.0d.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/MinSizeRel/test_boson.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/MinSizeRel/test_boson.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR="RelWithDebInfo";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;MANGROVE_COMPILING;BOSON_STATIC;BSONCXX_STATIC;MONGOCXX_STATIC;MONGOC_STATIC;BSON_STATIC;CMAKE_INTDIR=\"RelWithDebInfo\";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Projects\Third_party\src\mangrove\src;C:\Projects\Third_party\src\mangrove\cmake-build\src;C:\Projects\Third_party\src\mangrove\src\third_party\cereal\include;C:\Projects\Third_party\src\mangrove\src\third_party\catch\include;C:\Projects\Third_party\dist\mongo-cxx-driver\include\bsoncxx\v_noabi;C:\Projects\Third_party\dist\mongo-cxx-driver\include\mongocxx\v_noabi;C:\Projects\Third_party\dist\mongo-c-driver\include\libmongoc-1.0;C:\Projects\Third_party\dist\mongo-c-driver\include\libbson-1.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\RelWithDebInfo\libboson.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\mongocxx-staticd.lib;C:\Projects\Third_party\dist\mongo-cxx-driver\lib\bsoncxx-staticd.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\mongoc-static-1.0d.lib;secur32.lib;crypt32.lib;Shlwapi.lib;secur32.lib;crypt32.lib;Shlwapi.lib;Bcrypt.lib;Dnsapi.lib;C:\Projects\Third_party\dist\mongo-c-driver\lib\bson-static-1.0d.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/RelWithDebInfo/test_boson.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/RelWithDebInfo/test_boson.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Projects\Third_party\src\mangrove\src\boson\test\CMakeLists.txt">
+      <StdOutEncoding>UTF-8</StdOutEncoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Projects/Third_party/src/mangrove/src/boson/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Projects/Third_party/src/mangrove -BC:/Projects/Third_party/src/mangrove/cmake-build --check-stamp-file C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Projects/Third_party/src/mangrove/src/boson/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Projects/Third_party/src/mangrove -BC:/Projects/Third_party/src/mangrove/cmake-build --check-stamp-file C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Projects/Third_party/src/mangrove/src/boson/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Projects/Third_party/src/mangrove -BC:/Projects/Third_party/src/mangrove/cmake-build --check-stamp-file C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Projects/Third_party/src/mangrove/src/boson/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Projects/Third_party/src/mangrove -BC:/Projects/Third_party/src/mangrove/cmake-build --check-stamp-file C:/Projects/Third_party/src/mangrove/cmake-build/src/boson/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\Projects\Third_party\src\mangrove\src\boson\test\archiver_test.cpp" />
+    <ClCompile Include="C:\Projects\Third_party\src\mangrove\src\boson\test\bson_streambuf.cpp" />
+    <ClCompile Include="C:\Projects\Third_party\src\mangrove\src\boson\test\main.cpp" />
+    <ClCompile Include="C:\Projects\Third_party\src\mangrove\src\boson\test\mapping_functions.cpp" />
+    <ClCompile Include="C:\Projects\Third_party\src\mangrove\src\boson\test\stdx_optional_archiver_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="C:\Projects\Third_party\src\mangrove\cmake-build\ZERO_CHECK.vcxproj">
+      <Project>{74134A63-0014-3A0C-976F-A3C20C16FAB6}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="C:\Projects\Third_party\src\mangrove\cmake-build\src\boson\boson_static.vcxproj">
+      <Project>{F75754C9-FE6A-39F2-9953-61E6EC607F27}</Project>
+      <Name>boson_static</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,28 @@
+# CMake generation dependency list for this directory.
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/BasicConfigVersion-SameMajorVersion.cmake.in
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/CMakeCInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/CMakeCommonLanguageInclude.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/CMakeFindDependencyMacro.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/CMakeLanguageInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/CMakePackageConfigHelpers.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/Compiler/MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/Platform/Windows-MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/Platform/Windows-MSVC.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/WriteBasicConfigVersionFile.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.20/Modules/exportheader.cmake.in
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/bson-1.0/bson-1.0-config-version.cmake
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/bson-1.0/bson-1.0-config.cmake
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/bson-1.0/bson-targets.cmake
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/mongoc-1.0/mongoc-1.0-config-version.cmake
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/mongoc-1.0/mongoc-1.0-config.cmake
+C:/Projects/Third_party/dist/mongo-c-driver/lib/cmake/mongoc-1.0/mongoc-targets.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/bsoncxx-3.6.0/bsoncxx-config-version.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/bsoncxx-3.6.0/bsoncxx-config.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/bsoncxx-3.6.0/bsoncxx_targets.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/mongocxx-3.6.0/mongocxx-config-version.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/mongocxx-3.6.0/mongocxx-config.cmake
+C:/Projects/Third_party/dist/mongo-cxx-driver/lib/cmake/mongocxx-3.6.0/mongocxx_targets.cmake
+C:/Projects/Third_party/src/mangrove/cmake-build/CMakeFiles/3.20.21032501-MSVC_2/CMakeCCompiler.cmake
+C:/Projects/Third_party/src/mangrove/src/mangrove/CMakeLists.txt
+C:/Projects/Third_party/src/mangrove/src/mangrove/cmake/libmangrove-config.cmake.in

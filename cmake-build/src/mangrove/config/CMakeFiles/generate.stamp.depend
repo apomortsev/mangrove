@@ -1,0 +1,5 @@
+# CMake generation dependency list for this directory.
+C:/Projects/Third_party/src/mangrove/src/mangrove/config/CMakeLists.txt
+C:/Projects/Third_party/src/mangrove/src/mangrove/config/config.hpp.in
+C:/Projects/Third_party/src/mangrove/src/mangrove/config/libmangrove.pc.in
+C:/Projects/Third_party/src/mangrove/src/mangrove/config/version.hpp.in

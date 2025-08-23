@@ -1,0 +1,10 @@
+^C:\PROJECTS\THIRD_PARTY\SRC\MANGROVE\CMAKE-BUILD\CMAKEFILES\5AFDD6F2176D82516882D802795C4605\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

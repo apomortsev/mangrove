@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Projects\Third_party\src\mangrove\cmake-build\CMakeFiles\ccff2099a8a9664599de55df4ce69aed\examples.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Projects\Third_party\src\mangrove\examples\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Projects\Third_party\src\mangrove\cmake-build\examples\CMakeFiles\examples" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C2EADEAF-4BCC-354A-84E4-013667047255}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
